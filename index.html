@@ -252,6 +252,8 @@
   .card p{color:var(--muted);font-size:16px}
   .price{margin-top:auto;display:grid;gap:8px;border-top:1px solid var(--line);padding-top:16px}
   .price div{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+  .price div a{color:var(--accent-hi);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+  .price div a:hover{text-decoration-thickness:2px}
   .price div span:last-child{font-family:var(--mono);font-size:13px;color:var(--accent-hi);white-space:nowrap}
   .price div.free span:last-child{color:var(--ink)}
   .tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-hi);background:var(--accent-soft);border-radius:999px;padding:4px 10px}
@@ -557,8 +559,8 @@
       <h3>Refurbished tech</h3>
       <p>Business-class machines get tested, cleaned and resold. The rest is parted out or recycled through an established downstream recycler — nothing to landfill.</p>
       <div class="price">
-        <div><span>Tested used laptops &amp; desktops</span><span>Ask us</span></div>
-        <div><span>Parts: RAM, SSDs, GPUs</span><span>eBay</span></div>
+        <div><span>Tested laptops &amp; desktops</span><span><a href="/sale.html" data-umami-event="for-sale">For sale</a></span></div>
+        <div><span>Parts: RAM, SSDs, GPUs</span><span><a href="https://www.ebay.com/usr/zerofilltech" target="_blank" rel="noopener" data-umami-event="ebay-store">eBay</a></span></div>
         <div class="free"><span>Zero-value leftovers</span><span>Recycled</span></div>
       </div>
     </div>
