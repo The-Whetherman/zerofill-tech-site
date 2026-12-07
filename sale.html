@@ -106,14 +106,7 @@ document.getElementById('theme').onclick=()=>{root.dataset.theme=root.dataset.th
 
 /* listings — placeholder data until real photos arrive; edit this array or point LISTINGS_URL at a JSON file */
 const LISTINGS_URL='';   // e.g. '/assets/listings.json'
-const seed=[
- {t:'Dell OptiPlex 7070 SFF',s:'i5-9500 · 16GB · 256GB NVMe · Win 11 Pro',p:140,c:'desktop',id:'LOT-0412',img:'/proto/assets/ph0.png',ebay:''},
- {t:'Lenovo ThinkPad T480',s:'i5-8350U · 16GB · 512GB · new battery',p:210,c:'laptop',id:'LOT-0413',img:'/proto/assets/ph1.png',ebay:''},
- {t:'Dell U2719D 27" 1440p',s:'IPS · no dead pixels · stand + cables',p:95,c:'monitor',id:'LOT-0414',img:'/proto/assets/ph2.png',ebay:''},
- {t:'HP ProDesk 600 G4 MT',s:'i7-8700 · 32GB · 1TB NVMe · Win 11 Pro',p:230,c:'desktop',id:'LOT-0415',img:'/proto/assets/ph0.png',ebay:''},
- {t:'Samsung 870 EVO 1TB SSD',s:'0 reallocated · 98% health · wiped',p:48,c:'parts',id:'LOT-0416',img:'/proto/assets/ph1.png',ebay:''},
- {t:'Cisco SG350-28 switch',s:'28-port managed · factory reset',p:85,c:'parts',id:'LOT-0417',img:'/proto/assets/ph2.png',ebay:''},
-];
+const seed=[];   // no inventory listed right now; add objects here (t,s,p,c,id,img,ebay) when stock is ready
 const grid=document.getElementById('grid');
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 function render(items){
