@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What's Your Junk Worth? Free E-Waste Value Calculator | ZeroFill Tech</title>
+<meta name="description" content="Pick your old computers, laptops, monitors and servers — see what they're worth in resale value. Free pickup in Las Vegas; mail-in data destruction anywhere in the US.">
+<link rel="canonical" href="https://zerofill.tech/calculator.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zerofill.tech/calculator.html">
+<meta property="og:site_name" content="ZeroFill Tech">
+<meta property="og:title" content="What's your junk worth? — ZeroFill Tech">
+<meta property="og:image" content="https://zerofill.tech/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Estimate the resale value of your old tech — then get it hauled for free. Las Vegas pickup, mail-in data destruction US-wide.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23121212'/%3E%3Cg transform='translate(10,10) scale(0.8)'%3E%3Cdefs%3E%3Cmask id='f'%3E%3Crect width='100' height='100' fill='%23fff'/%3E%3Cline x1='21.32' y1='90.96' x2='78.68' y2='9.04' stroke='%23000' stroke-width='18.40'/%3E%3C/mask%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='33' fill='none' stroke='%232fc4b4' stroke-width='12' mask='url(%23f)'/%3E%3Cline x1='21.32' y1='90.96' x2='78.68' y2='9.04' stroke='%23f3efe7' stroke-width='9.00' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ---------- THEME TOKENS (same as index.html) ---------- */
+  :root, [data-theme="dark"]{
+    --bg:#0a0a0a; --bg-2:#0e0e0e; --panel:#121212; --panel-2:#181818; --panel-3:#202020;
+    --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.16); --line-3:rgba(255,255,255,.28);
+    --ink:#f3efe7; --muted:#a39e95; --faint:#6b6760;
+    --accent:#8aff3c; --accent-2:#6fd82c; --accent-hi:#8aff3c; --accent-ink:#071200; --accent-soft:#0f1d08;
+    --accent-glow:rgba(138,255,60,.16); --shadow:0 30px 80px rgba(0,0,0,.55);
+    --ok:#8aff3c; color-scheme:dark;
+  }
+  [data-theme="light"]{
+    --bg:#f6f3ec; --bg-2:#efebe2; --panel:#ffffff; --panel-2:#f7f4ee; --panel-3:#efebe2;
+    --line:rgba(20,18,14,.09); --line-2:rgba(20,18,14,.16); --line-3:rgba(20,18,14,.3);
+    --ink:#17150f; --muted:#625d53; --faint:#9a948a;
+    --accent:#f2b705; --accent-2:#d9a000; --accent-hi:#b07c00; --accent-ink:#1a1400; --accent-soft:#fff3c4;
+    --accent-glow:rgba(242,183,5,.28); --shadow:0 30px 80px rgba(60,45,0,.12);
+    --ok:#2e9e5c; color-scheme:light;
+  }
+  :root{
+    --sans:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+    --r:10px; --gutter:clamp(16px,4vw,40px); --max:1200px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;transition:background .25s ease,color .25s ease}
+  a{color:inherit;text-decoration:none} button{font:inherit;color:inherit}
+  ::selection{background:var(--accent);color:var(--accent-ink)}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+  .mono{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+  /* ---------- BUTTONS ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:15px;
+       background:var(--accent);color:var(--accent-ink);border:0;border-radius:6px;padding:0 18px;height:44px;cursor:pointer;white-space:nowrap;
+       transition:transform .15s ease,filter .15s ease,box-shadow .15s ease;box-shadow:0 8px 24px var(--accent-glow)}
+  .btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line-2);box-shadow:none}
+  .btn.ghost:hover{border-color:var(--ink)}
+  .ib{width:44px;height:44px;border:1.5px solid var(--line-2);border-radius:6px;background:var(--panel);display:grid;place-items:center;cursor:pointer;flex:none}
+  .ib svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- NAV ---------- */
+  header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+  .nav{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand-l{display:flex;align-items:center;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand .word{font-weight:800;font-size:19px;letter-spacing:.14em;color:var(--ink);display:inline-block;line-height:1;white-space:nowrap}
+  .word .mk{width:.72em;height:.72em;margin:0 .14em 0 0;vertical-align:baseline;overflow:visible;display:inline}
+  .nav-right{display:flex;gap:10px;align-items:center}
+  .theme .sun{display:none} [data-theme="light"] .theme .sun{display:block} [data-theme="light"] .theme .moon{display:none}
+  .xh{position:absolute;width:18px;height:18px;opacity:.5;pointer-events:none;z-index:1}
+  .xh::before,.xh::after{content:"";position:absolute;background:var(--ink)} .xh::before{left:8px;top:0;width:1px;height:18px} .xh::after{top:8px;left:0;height:1px;width:18px}
+  @media (max-width:560px){.nav .btn.book{display:none}}
+
+  /* ---------- PAGE HEAD ---------- */
+  .head{padding:clamp(40px,6vw,72px) 0 8px;position:relative}
+  h1{margin-top:10px;font-weight:800;font-size:clamp(34px,5.4vw,68px);line-height:1;letter-spacing:-.025em;text-transform:uppercase}
+  h1 em{font-style:normal;color:var(--accent-hi)}
+  .head p{color:var(--muted);max-width:56ch;margin-top:14px;font-size:clamp(16px,1.6vw,19px)}
+  .head p b{color:var(--ink)}
+
+  /* ---------- TILES ---------- */
+  .tiles{margin-top:32px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media (min-width:640px){.tiles{grid-template-columns:repeat(4,1fr)}}
+  .tile{position:relative;text-align:left;background:var(--panel);border:1.5px solid var(--line);border-radius:8px;padding:18px 16px 16px;min-height:150px;cursor:pointer;color:var(--ink);
+        display:flex;flex-direction:column;justify-content:space-between;gap:14px;transition:border-color .15s,transform .15s,background .15s,box-shadow .15s;user-select:none}
+  .tile:hover{border-color:var(--line-3);transform:translateY(-2px)}
+  .tile svg.ico{width:38px;height:38px;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .tile .t{font-weight:700;font-size:17px;line-height:1.2}
+  .tile .t small{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:3px}
+  .tile .chk{position:absolute;top:12px;right:12px;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;background:var(--panel)}
+  .tile .chk svg{width:14px;height:14px;stroke:var(--accent-ink);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+  .tile.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 4px var(--accent-glow)}
+  .tile.on .chk{background:var(--accent);border-color:var(--accent)} .tile.on .chk svg{opacity:1}
+  .tile.on svg.ico{stroke:var(--accent-hi)}
+  .tile .val{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em}
+  .tile.on .val{color:var(--accent-hi)}
+  .qty{display:none;align-items:center;border:1.5px solid var(--line-3);border-radius:999px;overflow:hidden;width:max-content;background:var(--panel)}
+  .tile.on .qty{display:inline-flex}
+  .qty button{width:40px;height:38px;background:transparent;border:0;font-size:20px;font-weight:700;cursor:pointer}
+  .qty button:hover{background:var(--accent-soft)}
+  .qty b{min-width:30px;text-align:center;font-family:var(--mono);font-size:15px}
+
+  /* ---------- RESULT ---------- */
+  .result{margin-top:28px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,3vw,34px);box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .result::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent-hi))}
+  .result .total{margin-top:8px;font-family:var(--mono);font-weight:500;font-size:clamp(34px,5vw,56px);color:var(--accent-hi);letter-spacing:-.01em;line-height:1.1}
+  .result .bd{margin-top:14px;display:grid;gap:6px;font-size:15px;color:var(--muted)}
+  .result .bd .bdr{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:6px}
+  .result .bd .bdr b{color:var(--ink);font-weight:600}
+  .result .hint{margin-top:12px;color:var(--faint);font-size:15px}
+  .result .acts{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+  .fine{margin-top:18px;color:var(--faint);font-size:14px;max-width:72ch}
+  .fine a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+
+  /* ---------- FAQ ---------- */
+  .faqsec{margin:clamp(48px,7vw,88px) 0 64px}
+  .faqsec h2{font-weight:800;font-size:clamp(26px,3.6vw,40px);letter-spacing:-.02em;margin-bottom:18px}
+  .faq{max-width:820px}
+  .faq details{border-top:1px solid var(--line);padding:4px 0}
+  .faq details:last-child{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;padding:18px 0;font-weight:700;font-size:18px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-family:var(--mono);font-size:22px;color:var(--accent-hi);transition:transform .2s}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq p{color:var(--muted);padding-bottom:20px;font-size:16px;max-width:64ch}
+
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  footer a{color:var(--accent-hi);text-decoration:underline;text-underline-offset:3px}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you estimate what my junk is worth?","acceptedAnswer":{"@type":"Answer","text":"Whole-unit resale value for working business-class gear and parts value for everything else, based on eBay sold medians (90-day window) checked in October 2026. The result is a range, not a quote — a cracked screen, a locked phone or an unusual configuration moves the number."}},{"@type":"Question","name":"Do I get a check for my old tech?","acceptedAnswer":{"@type":"Answer","text":"No — you get it out of your garage, office or closet for free. We haul it, wipe every drive to NIST SP 800-88, resell what works and part out the rest. The estimate shows you why working parts have value; that's what makes the free pickup possible."}},{"@type":"Question","name":"Do you take mail-in jobs?","acceptedAnswer":{"@type":"Answer","text":"Yes. Drive-only data destruction by mail: ship us the drives, we wipe or shred them to NIST SP 800-88 and email you a serialized certificate of destruction, with photo proof on request. $15 per drive plus shipping ($10 per drive at 20+). No machines or monitors needed — just the storage that held your data."}},{"@type":"Question","name":"What don't you take?","acceptedAnswer":{"@type":"Answer","text":"CRT (tube) TVs and monitors, loose batteries and e-bike packs, appliances and anything with refrigerant, inkjet printers, and anything wet, moldy or pest-damaged. Those are the hazardous or zero-value categories — we'll point you to the right place for them."}}]}</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="624150c4-ad5f-4aa6-bc27-78ea86899371"></script>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="brand-l">
+    <a class="ib" href="/" aria-label="Back to home"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
+    <a class="brand" href="/" aria-label="ZeroFill Tech home"><span class="word">ZER<svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="zm"><rect x="-20" y="-20" width="140" height="140" fill="#fff"/><line x1="14" y1="86" x2="86" y2="14" stroke="#000" stroke-width="23" stroke-linecap="round"/></mask></defs><circle cx="50" cy="50" r="42" fill="none" stroke="var(--accent-hi)" stroke-width="16" mask="url(#zm)"/><line x1="14" y1="86" x2="86" y2="14" stroke="var(--ink)" stroke-width="11" stroke-linecap="round"/></svg>FILL</span></a>
+  </div>
+  <div class="nav-right">
+    <a class="btn ghost" href="tel:+170****5037">Call us</a>
+    <button class="ib theme" id="theme" aria-label="Toggle light and dark theme"><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <a class="btn book" href="/#book">Book a free pickup</a>
+  </div>
+</div></header>
+
+<main class="wrap" id="main">
+  <div class="head">
+    <i class="xh" style="right:0;top:24px"></i>
+    <span class="mono">Free estimate · Las Vegas pickup + mail-in US-wide</span>
+    <h1>What's your junk <em>worth?</em></h1>
+    <p>Tap everything you're getting rid of, set rough counts, and we'll show you what the pile is worth in resale value. Then we haul it <b>for free</b> — no check, no haggle, every drive wiped to NIST SP 800-88.</p>
+  </div>
+
+  <div class="tiles" id="tiles" data-ascii="skip">
+    <div class="tile" role="button" tabindex="0" data-item="Desktop PC"><span class="chk"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <svg class="ico" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M15 17h1"/></svg>
+      <span class="t">Desktop PC<small>Business tower or SFF</small></span>
+      <span class="val">$90–140</span>
+      <span class="qty"><button type="button" data-d="-1" aria-label="fewer">−</button><b>1</b><button type="button" data-d="1" aria-label="more">+</button></span></div>
+    <div class="tile" role="button" tabindex="0" data-item="Laptop"><span class="chk"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M2 19h20"/></svg>
+      <span class="t">Laptop<small>Business-class, 8th-gen Intel or newer</small></span>
+      <span class="val">$120–200</span>
+      <span class="qty"><button type="button" data-d="-1" aria-label="fewer">−</button><b>1</b><button type="button" data-d="1" aria-label="more">+</button></span></div>
+    <div class="tile" role="button" tabindex="0" data-item="Monitor"><span class="chk"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/></svg>
+      <span class="t">Monitor<small>Flat panel 24" and up</small></span>
+      <span class="val">$25–60</span>
+      <span class="qty"><button type="button" data-d="-1" aria-label="fewer">−</button><b>1</b><button type="button" data-d="1" aria-label="more">+</button></span></div>
+    <div class="tile" role="button" tabindex="0" data-item="Server / NAS"><span class="chk"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/><path d="M7 7h.01M7 17h.01"/></svg>
+      <span class="t">Server / NAS<small>Parts: RAM, Xeons, NICs, caddies</small></span>
+      <span class="val">$50–250</span>
+      <span class="qty"><button type="button" data-d="-1" aria-label="fewer">−</button><b>1</b><button type="button" data-d="1" aria-label="more">+</button></span></div>
+    <div class="tile" role="button" tabindex="0" data-item="Networking"><span class="chk"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="6" rx="1"/><path d="M7 9V5h10v4M8 15v4h8v-4"/></svg>
+      <span class="t">Networking<small>Per device: UniFi, Cisco, Aruba</small></span>
+      <span class="val">$25–150</span>
+      <span class="qty"><button type="button" data-d="-1" aria-label="fewer">−</button><b>1</b><button type="button" data-d="1" aria-label="more">+</button></span></div>
+    <div class="tile" role="button" tabindex="0" data-item="Gaming PC"><span class="chk"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <svg class="ico" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="1.5"/><circle cx="8.5" cy="12" r="2.5"/><circle cx="15.5" cy="12" r="2.5"/></svg>
+      <span class="t">Gaming PC<small>The GPU is the value — bring it</small></span>
+      <span class="val">$150–600</span>
+      <span class="qty"><button type="button" data-d="-1" aria-label="fewer">−</button><b>1</b><button type="button" data-d="1" aria-label="more">+</button></span></div>
+    <div class="tile" role="button" tabindex="0" data-item="Phones &amp; tablets"><span class="chk"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <svg class="ico" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+      <span class="t">Phones &amp; tablets<small>Reset + unlocked; locked = parts value</small></span>
+      <span class="val">$10–60</span>
+      <span class="qty"><button type="button" data-d="-1" aria-label="fewer">−</button><b>1</b><button type="button" data-d="1" aria-label="more">+</button></span></div>
+    <div class="tile" role="button" tabindex="0" data-item="Printer"><span class="chk"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <svg class="ico" viewBox="0 0 24 24"><path d="M4 8h16v8H4zM8 8V4h8v4M8 16v4h8v-4"/></svg>
+      <span class="t">Printer<small>Working business laser only</small></span>
+      <span class="val">$25–75</span>
+      <span class="qty"><button type="button" data-d="-1" aria-label="fewer">−</button><b>1</b><button type="button" data-d="1" aria-label="more">+</button></span></div>
+  </div>
+
+  <div class="result" id="result">
+    <span class="mono">Estimated resale value</span>
+    <div class="total" id="total" aria-live="polite">$0 – $0</div>
+    <div class="bd" id="bd"><div class="hint">Tap what you're getting rid of above — the estimate updates live.</div></div>
+    <div class="acts">
+      <a class="btn" data-umami-event="calc-book" href="/#book">Book a free pickup</a>
+      <a class="btn ghost" data-umami-event="calc-mail" href="mailto:hello@zerofill.tech?subject=Mail-in%20kit">Mail-in kit — anywhere in the US</a>
+      <a class="btn ghost" href="tel:+170****5037">Call (702) 760-5037</a>
+    </div>
+  </div>
+
+  <p class="fine">How we estimate: whole-unit resale for working business-class gear, parts value for everything else — eBay sold medians (90-day window), checked October 2026. A range, not a quote: a cracked screen, a locked phone or an odd configuration moves the number. Dead or damaged? <a href="/#take">Call us anyway</a> — drives, RAM and screens still sell.</p>
+
+  <section class="faqsec">
+    <h2>Fair questions.</h2>
+    <div class="faq">
+      <details><summary>How do you estimate what my junk is worth?</summary><p>Whole-unit resale value for working business-class gear and parts value for everything else, based on eBay sold medians (90-day window) checked in October 2026. The result is a range, not a quote — a cracked screen, a locked phone or an unusual configuration moves the number.</p></details>
+      <details><summary>Do I get a check for my old tech?</summary><p>No — you get it out of your garage, office or closet for free. We haul it, wipe every drive to NIST SP 800-88, resell what works and part out the rest. The estimate shows you why working parts have value; that's what makes the free pickup possible.</p></details>
+      <details><summary>Do you take mail-in jobs?</summary><p>Yes. Drive-only data destruction by mail: ship us the drives, we wipe or shred them to NIST SP 800-88 and email you a serialized certificate of destruction, with photo proof on request. $15 per drive plus shipping ($10 per drive at 20+). No machines or monitors needed — just the storage that held your data.</p></details>
+      <details><summary>What don't you take?</summary><p>CRT (tube) TVs and monitors, loose batteries and e-bike packs, appliances and anything with refrigerant, inkjet printers, and anything wet, moldy or pest-damaged. Those are the hazardous or zero-value categories — we'll point you to the right place for them.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap mono"><span>ZeroFill Tech · hello@zerofill.tech · (702) 760-5037</span><span>Values are eBay sold medians, Oct 2026 — <a href="/#book">book a pickup</a> or <a href="mailto:hello@zerofill.tech?subject=Mail-in%20kit">mail-in kit</a></span></footer>
+
+<script type="module">
+import { createAsciiReveal } from "/proto/vendor/ascii-reveal-core.js";
+/* theme (same as index/sale) */
+const root=document.documentElement,key='zf-theme';
+root.dataset.theme=new URLSearchParams(location.search).get('theme')||localStorage.getItem(key)||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+document.getElementById('theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';localStorage.setItem(key,root.dataset.theme);};
+
+/* value table — eBay sold medians, Oct 2026 (see ewaste-recovery/docs/ebay-comps.md) */
+const VAL={
+  "Desktop PC":{lo:90,hi:140},
+  "Laptop":{lo:120,hi:200},
+  "Monitor":{lo:25,hi:60},
+  "Server / NAS":{lo:50,hi:250},
+  "Networking":{lo:25,hi:150},
+  "Gaming PC":{lo:150,hi:600},
+  "Phones & tablets":{lo:10,hi:60},
+  "Printer":{lo:25,hi:75}
+};
+const state={};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const money=n=>'$'+n.toLocaleString('en-US');
+function render(){
+  const ents=Object.entries(state);
+  const total=$('#total'), bd=$('#bd');
+  if(!ents.length){ total.textContent='$0 – $0'; bd.innerHTML='<div class="hint">Tap what you\u2019re getting rid of above \u2014 the estimate updates live.</div>'; return; }
+  let lo=0,hi=0; const rows=[];
+  for(const [k,q] of ents){ const v=VAL[k]; if(!v) continue; lo+=v.lo*q; hi+=v.hi*q;
+    rows.push(`<div class="bdr"><span>${k} \u00d7${q}</span><b>${money(v.lo*q)}\u2013${money(v.hi*q)}</b></div>`); }
+  total.textContent=`${money(lo)} \u2013 ${money(hi)}`;
+  bd.innerHTML=rows.join('');
+}
+const tiles=$$('#tiles .tile');
+tiles.forEach(t=>{
+  const name=t.dataset.item, qb=t.querySelector('.qty b');
+  const toggle=()=>{ if(state[name]){ delete state[name]; t.classList.remove('on'); } else { state[name]=1; qb.textContent=1; t.classList.add('on'); } render(); };
+  t.addEventListener('click',e=>{ if(e.target.closest('.qty')) return; toggle(); try{window.umami&&umami.track('calc-tile');}catch(_){}});
+  t.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); } });
+  t.querySelectorAll('.qty button').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); const q=Math.max(1,Math.min(99,(state[name]||1)+ +b.dataset.d)); state[name]=q; qb.textContent=q; render(); }));
+});
+render();
+const reveal=createAsciiReveal(document.getElementById('main'),{preset:'terminal',duration:'fast',origin:'top-left'});
+</script>
+</body>
+</html>
