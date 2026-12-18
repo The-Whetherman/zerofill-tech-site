@@ -1,0 +1,48 @@
+{
+  "business_name": "The Spa and Massage",
+  "tagline": "Step out of the Las Vegas noise and into an hour that's entirely yours. Massage that melts tension and sends you home lighter.",
+  "theme": "dark",
+  "accent": "#6fae9f",
+  "phone": "(702) 268-6661",
+  "email": "hello@the-spa-and-massage.example",
+  "address": "3585 S Decatur Blvd, Las Vegas, NV 89103",
+  "map_query": "The Spa and Massage, S Decatur Blvd, Las Vegas",
+  "hero_photo": "",
+  "services": [
+    {
+      "name": "Swedish relaxation massage",
+      "desc": "Long, flowing strokes quiet your mind and ease everyday tension, leaving you deeply relaxed in 60 or 90 minutes.",
+      "icon": "💆"
+    },
+    {
+      "name": "Deep tissue massage",
+      "desc": "Firm, focused pressure works out stubborn knots and chronic tightness, relief for active bodies and desk-bound backs alike.",
+      "icon": "💪"
+    },
+    {
+      "name": "Hot stone therapy",
+      "desc": "Smooth, heated stones sink warmth into tired muscles, easing tension and boosting circulation for a deeper kind of calm.",
+      "icon": "🪨"
+    },
+    {
+      "name": "Couples massage",
+      "desc": "Unwind side by side in a private room, a shared hour of quiet that's perfect for anniversaries or a well-earned break together.",
+      "icon": "👫"
+    }
+  ],
+  "about": [
+    "<strong>Demo page</strong> — built by ZeroFill Tech. Phone and address are real; email, hours and services are placeholders to confirm on the visit.",
+    "<strong>Why choose us:</strong> a calm, private space where your appointment is never rushed, and every treatment, from deep tissue to hot stone, is tailored to what your body needs that day."
+  ],
+  "hours": [
+    {
+      "days": "Mon - Sat",
+      "time": "10:00am - 7:00pm"
+    },
+    {
+      "days": "Sun",
+      "time": "Closed",
+      "closed": true
+    }
+  ]
+}

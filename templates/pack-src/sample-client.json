@@ -1,0 +1,26 @@
+{
+  "business_name": "Brightpoint Dental",
+  "tagline": "Gentle, modern dentistry in the heart of Las Vegas. Same-week appointments, most insurance welcome.",
+  "theme": "light",
+  "accent": "#2f7fc4",
+  "phone": "(702) 555-0134",
+  "email": "hello@brightpointdental.example",
+  "address": "3420 Sunset Rd, Las Vegas, NV 89120",
+  "map_query": "Brightpoint Dental, Sunset Road, Las Vegas",
+  "hero_photo": "",
+  "services": [
+    {"name": "General dentistry", "desc": "Cleanings, fillings, sealants and annual checkups for the whole family.", "icon": "🦷"},
+    {"name": "Emergency care", "desc": "Toothache or chipped tooth? Same-week appointments, often same-day.", "icon": "🚑"},
+    {"name": "Cosmetic dentistry", "desc": "Whitening, veneers and implants to bring back the smile you like.", "icon": "✨"},
+    {"name": "Kids first visits", "desc": "A relaxed introduction to the dentist so the first visit is a good one.", "icon": "🧒"}
+  ],
+  "about": [
+    "Brightpoint Dental has cared for families across the valley since 2011. <strong>Fictional sample client</strong> — swap in the real story: who runs it, how long they have served the neighborhood, and what makes them different.",
+    "Every patient gets a treatment plan in plain language and a written estimate before anything begins. No surprise bills."
+  ],
+  "hours": [
+    {"days": "Mon - Thu", "time": "8:00am - 5:00pm"},
+    {"days": "Fri", "time": "8:00am - 1:00pm"},
+    {"days": "Sat - Sun", "time": "Closed", "closed": true}
+  ]
+}

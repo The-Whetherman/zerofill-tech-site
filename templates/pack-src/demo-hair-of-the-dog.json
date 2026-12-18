@@ -1,0 +1,52 @@
+{
+  "business_name": "Hair Of The Dog Grooming Salon",
+  "tagline": "Your dog leaves fresh, fluffy, and wagging. Gentle, patient grooming in Las Vegas for every breed, size, and nervous first-timer.",
+  "theme": "light",
+  "accent": "#e8833a",
+  "phone": "(702) 878-3770",
+  "email": "hello@hair-of-the-dog.example",
+  "address": "3310 S Jones Blvd Unit N, Las Vegas, NV 89146",
+  "map_query": "Hair Of The Dog Grooming Salon, S Jones Blvd, Las Vegas",
+  "hero_photo": "",
+  "services": [
+    {
+      "name": "Bath & brush-out",
+      "desc": "A thorough shampoo, blow-dry, and brush-out that leaves your dog's coat clean, soft, and tangle-free.",
+      "icon": "🛁"
+    },
+    {
+      "name": "Full grooming haircut",
+      "desc": "A breed-standard or custom cut styled to your dog, with nail trim and ear cleaning included so you get a finished look in one visit.",
+      "icon": "✂️"
+    },
+    {
+      "name": "De-shedding & tick treatment",
+      "desc": "Cuts down loose fur and keeps double-coated breeds comfortable, so there's less hair on your floors and furniture.",
+      "icon": "🧴"
+    },
+    {
+      "name": "Puppy's first grooming",
+      "desc": "A slow, gentle introduction that teaches your puppy grooming is nothing to fear, so every visit after is easier.",
+      "icon": "🐾"
+    }
+  ],
+  "about": [
+    "<strong>Demo page</strong> — built by ZeroFill Tech to show what a one-page site does. Phone and address are real; email, hours and the service list are placeholders to confirm on the visit.",
+    "<strong>Why choose us:</strong> calm, unhurried handling for every dog, from anxious first-timers to senior pups who need a gentle touch, and a groomer who treats your dog like family, not a number on the schedule."
+  ],
+  "hours": [
+    {
+      "days": "Mon - Fri",
+      "time": "9:00am - 5:00pm"
+    },
+    {
+      "days": "Sat",
+      "time": "9:00am - 3:00pm"
+    },
+    {
+      "days": "Sun",
+      "time": "Closed",
+      "closed": true
+    }
+  ]
+}
