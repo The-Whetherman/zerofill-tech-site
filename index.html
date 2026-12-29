@@ -437,7 +437,7 @@
   <div class="doors">
     <a class="door reveal" href="#book" data-umami-event="door-trash"><span class="dn">01</span><h3>Trash</h3><p>Old tech? Gone this week.<small>Free pickup, no minimum.</small></p><span class="go">Book a free pickup <i>→</i></span></a>
     <a class="door reveal" href="#purge" data-umami-event="door-data"><span class="dn">02</span><h3>Data</h3><p>Every drive wiped, documented.<small>NIST SP 800-88, certificate on request.</small></p><span class="go">See how the wipe works <i>→</i></span></a>
-    <a class="door reveal" href="/websites.html" data-umami-event="door-web"><span class="dn">03</span><h3>Web</h3><p>We build small-business websites.<small>One fast page, $400&ndash;800.</small></p><span class="go">See website services <i>→</i></span></a>
+    <a class="door reveal" href="/websites.html" data-umami-event="door-web"><span class="dn">03</span><h3>Web</h3><p>We build small-business websites.<small>Built in-house, starting at $400.</small></p><span class="go">See website services <i>→</i></span></a>
   </div>
 </div></section>
 
@@ -977,13 +977,13 @@ const CONFIG = {
       help:()=>['<span class="ok">purge.exe</span> — tap a command or type + Tab:',
         btn('purge')+' [target] — wipe + certificate demo',
         btn('book')+' [item] — booking form (try: '+btn('book laptop')+')',
-        btn('web')+' — small-business sites ($400–800) · '+btn('calc')+' — estimator',
+        btn('web')+' — small-business sites (from $400) · '+btn('calc')+' — estimator',
         btn('theme')+' — flip light/dark · '+btn('sample')+' — sample cert PDF',
         btn('ls')+' — on the truck · '+btn('df')+' — disk space',
         btn('whoami')+' — who are you · '+btn('trash')+' — where it goes',
         btn('certify')+' — write a cert · '+btn('sudo')+' [cmd] · '+btn('clear'),
         '<span class="dim">demo mode — nothing here controls anything real. (yet.)</span>'],
-      web:()=>['small-business websites — one fast page, you own the domain, <span class="ok">$400–800</span>. <a href="/websites.html" style="color:var(--accent-hi);text-decoration:underline">See website services →</a>'],
+      web:()=>['small-business websites — built in-house, you own the domain, starting at <span class="ok">$400</span>. <a href="/websites.html" style="color:var(--accent-hi);text-decoration:underline">See website services →</a>'],
       websites:()=>CMDS.web(),
       website:()=>CMDS.web(),
       calc:()=>['junk &amp; wipe cost estimator — <a href="/calculator.html" style="color:var(--accent-hi);text-decoration:underline">open calculator →</a>'],
