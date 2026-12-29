@@ -284,6 +284,9 @@
   .term-ph{color:#6f6f6b;margin-left:6px;pointer-events:none}
   #term .term-in{position:absolute;inset:0;width:100%;height:100%;opacity:0;background:transparent;border:0;outline:none;box-shadow:none;padding:0;margin:0;cursor:text;font-size:16px}
   #term .term-in:focus,#term .term-in:focus-visible{outline:none;box-shadow:none}
+  .term-cmd{background:none;border:0;padding:0;margin:0;color:var(--term-ink);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline dotted rgba(255,255,255,.35);text-underline-offset:3px}
+  .term-cmd:hover{color:var(--accent-hi);text-decoration-color:var(--accent-hi)}
+  #term .term-cmd:focus-visible{outline:1px solid var(--accent-hi);outline-offset:2px;border-radius:2px}
   @keyframes blink{50%{opacity:0}}
 
   /* ---------- TAKE / REFUSE ---------- */
@@ -788,7 +791,7 @@
     <h2 class="h2">Small shop. Every job signed for.</h2>
   </div>
   <div class="reveal" style="display:flex;gap:26px;align-items:center;flex-wrap:wrap;max-width:860px">
-    <div aria-hidden="true" style="flex:0 0 auto;width:120px;height:120px;border-radius:var(--r);border:1px solid var(--line-3);background:var(--panel-2);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:34px;font-weight:700;color:var(--accent-hi)">IH</div>
+    <img src="assets/isaiah.jpg" alt="Isaiah H., founder of ZeroFill Tech" width="148" height="148" decoding="async" data-ascii="skip" style="flex:0 0 auto;width:148px;height:148px;border-radius:var(--r);border:1px solid var(--line-3);object-fit:cover;display:block">
     <div style="flex:1;min-width:260px">
       <p style="font-size:17px;line-height:1.55"><b>Isaiah H.</b> runs ZeroFill Tech — the truck, the wipes and the certificates are all his, and the websites get built with a trusted collaborator. A former pharmacy tech and volunteer firefighter, now training as an EMT, he started ZeroFill because old tech shouldn't hit a landfill and data shouldn't leave a building undocumented. Every pickup is signed for, every drive is accounted for, and the paperwork comes from the same hands that hauled it.</p>
       <p style="margin-top:12px"><a class="btn ghost" href="#book">Book a pickup</a>&nbsp; or call <a href="tel:+17027605037" style="text-decoration:underline">(702) 760-5037</a></p>
@@ -956,17 +959,35 @@ const CONFIG = {
         },75);
       },acc));
     }
+    let engaged=false;
+    const ALL=['help','purge','wipe','book','web','theme','sample','calc','ls','whoami','df','certify','trash','sudo','rm','clear'];
+    const KNOWN=[...ALL,'websites','website','calculator','hello','hi'];
+    function track(ev,data){try{if(window.umami&&typeof window.umami.track==='function')data?window.umami.track(ev,data):window.umami.track(ev)}catch(e){}}
+    const btn=(c,runAs)=>'<button type="button" class="term-cmd" data-cmd="'+(runAs||c)+'">'+c+'</button>';
+    function pickTile(q){
+      if(!q) return null;
+      const s=q.toLowerCase();
+      const alias={pc:'Desktop PC',tower:'Desktop PC',computer:'Desktop PC',macbook:'Laptop',notebook:'Laptop',screen:'Monitor',display:'Monitor',tv:'Monitor',rack:'Server / NAS',router:'Networking',switch:'Networking',cable:'Parts / cables',misc:'Parts / cables'};
+      const tiles=[...document.querySelectorAll('#tiles .tile')];
+      const hit=tiles.find(t=>t.dataset.item.toLowerCase().includes(s))||(alias[s]&&tiles.find(t=>t.dataset.item===alias[s]));
+      if(hit&&!hit.classList.contains('on')) hit.click();
+      return hit?hit.dataset.item:null;
+    }
     const CMDS={
-      help:()=>['<span class="ok">purge.exe</span> — demo shell. Try:',
-        '<b>purge</b> [target] — run a wipe + certificate demo',
-        '<b>ls</b> — what\'s on the truck',
-        '<b>whoami</b> — ...who are you, really',
-        '<b>df</b> — disk space, honestly',
-        '<b>certify</b> — write a certificate of destruction',
-        '<b>trash</b> — where it all goes',
-        '<b>sudo</b> [cmd] — escalate (probably)',
-        '<b>clear</b> — clean the screen',
+      help:()=>['<span class="ok">purge.exe</span> — tap a command or type + Tab:',
+        btn('purge')+' [target] — wipe + certificate demo',
+        btn('book')+' [item] — booking form (try: '+btn('book laptop')+')',
+        btn('web')+' — small-business sites ($400–800) · '+btn('calc')+' — estimator',
+        btn('theme')+' — flip light/dark · '+btn('sample')+' — sample cert PDF',
+        btn('ls')+' — on the truck · '+btn('df')+' — disk space',
+        btn('whoami')+' — who are you · '+btn('trash')+' — where it goes',
+        btn('certify')+' — write a cert · '+btn('sudo')+' [cmd] · '+btn('clear'),
         '<span class="dim">demo mode — nothing here controls anything real. (yet.)</span>'],
+      web:()=>['small-business websites — one fast page, you own the domain, <span class="ok">$400–800</span>. <a href="/websites.html" style="color:var(--accent-hi);text-decoration:underline">See website services →</a>'],
+      websites:()=>CMDS.web(),
+      website:()=>CMDS.web(),
+      calc:()=>['junk &amp; wipe cost estimator — <a href="/calculator.html" style="color:var(--accent-hi);text-decoration:underline">open calculator →</a>'],
+      calculator:()=>CMDS.calc(),
       ls:()=>['dead-tech/&nbsp; old-hdds/&nbsp; certificates/&nbsp; <span class="dim">landfill-bound/ — empty. That\'s the point.</span>'],
       whoami:()=>['visitor — with old tech, probably. <a href="#book" style="color:var(--accent-hi);text-decoration:underline">Book a pickup</a>.'],
       df:()=>['/dev/truck&nbsp; <span class="red">100% used</span> — it\'s always full. Free pickup: <span class="ok">$0</span>.'],
@@ -980,19 +1001,26 @@ const CONFIG = {
       hist.unshift(cmd); hi=-1;
       echo(cmd);
       const parts=cmd.split(/\s+/), k=parts[0].toLowerCase();
-      setTimeout(()=>{
-        if(k==='clear'){purgeTimers.forEach(clearTimeout);purgeTimers=[];purgeIv&&clearInterval(purgeIv);purgeIv=null;body.querySelectorAll('.ln').forEach(l=>{if(l!==prompt)l.remove()});body.scrollTop=0;return}
-        if(k==='purge'||k==='wipe'){runPurge(parts[1]);return}
-        if(k==='book'){document.getElementById('book').scrollIntoView();add('booking form →');return}
-        if(k==='rm'){add('nice try. The truck would fit, but the paperwork wouldn\'t.');return}
-        if(k==='sudo'){
-          if(parts[1]==='purge'){add('<span class="dim">you\'re already root here — running anyway.</span>');runPurge(parts[2]);return}
-          add('visitor is not in the sudoers file. <span class="dim">this incident will be reported.</span>');return;
-        }
-        const fn=CMDS[k];
-        if(fn){fn().forEach(h=>add(h))} else
-        add('<span class="red">purge.exe:</span> command not found: '+esc(parts[0])+' <span class="dim">— try help</span>');
-      },90);
+      if(!engaged){engaged=true;track('term-engage')}
+      track('term-cmd',{cmd:k.replace(/[^a-z0-9_-]/g,'').slice(0,24)||'other',known:KNOWN.includes(k)});
+      if(k==='clear'){purgeTimers.forEach(clearTimeout);purgeTimers=[];purgeIv&&clearInterval(purgeIv);purgeIv=null;body.querySelectorAll('.ln').forEach(l=>{if(l!==prompt)l.remove()});body.scrollTop=0;return}
+      if(k==='purge'||k==='wipe'){runPurge(parts[1]);return}
+      if(k==='theme'){const tb=document.getElementById('theme');if(tb)tb.click();add('theme → <span class="ok">'+(document.documentElement.dataset.theme||'dark')+'</span>');return}
+      if(k==='sample'){window.open('assets/sample-certificate-of-destruction.pdf','_blank','noopener');add('opening <a href="assets/sample-certificate-of-destruction.pdf" target="_blank" rel="noopener" style="color:var(--accent-hi);text-decoration:underline">sample-certificate-of-destruction.pdf</a> →');return}
+      if(k==='book'){
+        const picked=pickTile(parts.slice(1).join(' '));
+        document.getElementById('book').scrollIntoView();
+        add(picked?'selected <span class="ok">'+esc(picked)+'</span> · jumping to booking form →':parts[1]?'booking form → <span class="dim">(try: book laptop, book desktop, book server, book monitor)</span>':'booking form →');
+        return;
+      }
+      if(k==='rm'){add('nice try. The truck would fit, but the paperwork wouldn\'t.');return}
+      if(k==='sudo'){
+        if(parts[1]==='purge'){add('<span class="dim">you\'re already root here — running anyway.</span>');runPurge(parts[2]);return}
+        add('visitor is not in the sudoers file. <span class="dim">this incident will be reported.</span>');return;
+      }
+      const fn=CMDS[k];
+      if(fn){fn().forEach(h=>add(h))} else
+      add('<span class="red">purge.exe:</span> command not found: '+esc(parts[0])+' <span class="dim">— try help</span>');
     }
     inp.addEventListener('input',()=>{syncCursor();scrollBottom()});
     inp.addEventListener('keyup',syncCursor);
@@ -1001,11 +1029,37 @@ const CONFIG = {
     inp.addEventListener('focus',syncCursor);
     inp.addEventListener('keydown',e=>{
       if(e.key==='Enter'){const v=inp.value;inp.value='';syncCursor();run(v)}
+      else if(e.key==='Tab'){
+        const v=inp.value.trimStart(); if(!v) return;
+        const parts=v.split(/\s+/);
+        if(parts.length===1){
+          const m=ALL.filter(c=>c.startsWith(parts[0].toLowerCase()));
+          if(m.length){
+            e.preventDefault();
+            if(m.length===1) inp.value=m[0]+(m[0]==='book'||m[0]==='purge'||m[0]==='sudo'?' ':'');
+            else{
+              let pre=m[0]; m.forEach(x=>{while(!x.startsWith(pre))pre=pre.slice(0,-1)});
+              if(pre.length>parts[0].length) inp.value=pre;
+              else add('<span class="dim">'+m.join('  ')+'</span>');
+            }
+            inp.setSelectionRange(inp.value.length,inp.value.length);syncCursor();scrollBottom();
+          }
+        } else if(parts[0].toLowerCase()==='book'&&parts.length===2){
+          const items=['desktop','laptop','monitor','server','networking','phones','printer','parts'];
+          const m=items.filter(x=>x.startsWith(parts[1].toLowerCase()));
+          if(m.length===1){e.preventDefault();inp.value='book '+m[0];inp.setSelectionRange(inp.value.length,inp.value.length);syncCursor();scrollBottom()}
+        }
+      }
       else if(e.key==='ArrowUp'){e.preventDefault();if(hist.length){hi=Math.min(hi+1,hist.length-1);inp.value=hist[hi];inp.setSelectionRange(inp.value.length,inp.value.length);syncCursor();scrollBottom()}}
       else if(e.key==='ArrowDown'){e.preventDefault();hi--;inp.value=hi<0?'':hist[hi];inp.setSelectionRange(inp.value.length,inp.value.length);syncCursor();scrollBottom()}
       else{requestAnimationFrame(syncCursor)}
     });
-    term.addEventListener('click',e=>{if(e.target.closest('a'))return;inp.focus({preventScroll:true});syncCursor()});
+    term.addEventListener('click',e=>{
+      const cb=e.target.closest('.term-cmd');
+      if(cb){run(cb.dataset.cmd);inp.focus({preventScroll:true});syncCursor();return}
+      if(e.target.closest('a'))return;
+      inp.focus({preventScroll:true});syncCursor();
+    });
     syncCursor();
   })();
   document.getElementById('yr').textContent=new Date().getFullYear();
