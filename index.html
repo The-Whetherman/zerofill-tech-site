@@ -267,17 +267,23 @@
   .purge li{display:grid;grid-template-columns:34px 1fr;gap:14px;font-size:16px;color:var(--muted)}
   .purge li b{color:var(--ink)}
   .purge li .k{width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent-hi);font-family:var(--mono);font-size:12px;display:grid;place-items:center}
-  .term{background:var(--term-bg);color:var(--term-ink);border:1px solid var(--line-2);border-radius:18px;font-family:var(--mono);font-size:13px;line-height:1.75;padding:20px 22px 24px;box-shadow:var(--shadow);overflow:hidden}
-  .term .bar{display:flex;justify-content:space-between;color:#8a8a86;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:10px;margin-bottom:14px;letter-spacing:.1em;text-transform:uppercase;font-size:11px}
+  .term{background:var(--term-bg);color:var(--term-ink);border:1px solid var(--line-2);border-radius:18px;font-family:var(--mono);font-size:13px;line-height:1.75;padding:20px 22px 20px;box-shadow:var(--shadow);overflow:hidden;cursor:text;display:flex;flex-direction:column;height:400px}
+  .term .bar{flex:0 0 auto;display:flex;justify-content:space-between;color:#8a8a86;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:10px;margin-bottom:14px;letter-spacing:.1em;text-transform:uppercase;font-size:11px}
   .term .bar i{display:inline-flex;gap:6px}.term .bar i b{width:10px;height:10px;border-radius:50%;background:#444;display:inline-block}
+  .term-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
+  .term-body::-webkit-scrollbar{width:6px}
+  .term-body::-webkit-scrollbar-track{background:transparent}
+  .term-body::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:3px}
   .term .ln{opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s}
   .term .ln.show{opacity:1;transform:none}
   .term .ok{color:var(--accent-hi)} .term .dim{color:#8a8a86} .term .red{color:#ff5a5f}
   .term .cursor{display:inline-block;width:8px;height:14px;background:var(--term-ink);vertical-align:-2px;animation:blink 1s steps(1) infinite}
   .term .ln.in{opacity:1;transform:none}
-  .term-in{background:transparent;border:0;outline:0;color:var(--term-ink);font-family:var(--mono);font-size:13px;caret-color:var(--accent-hi);width:calc(100% - 22px);padding:0}
-  .term-in::placeholder{color:#6f6f6b}
-  .term{cursor:text}
+  .term-prompt{display:flex;align-items:baseline;gap:8px;position:relative}
+  .term-edit{position:relative;flex:1;min-width:0;white-space:pre-wrap;word-break:break-all;min-height:1.75em}
+  .term-ph{color:#6f6f6b;margin-left:6px;pointer-events:none}
+  #term .term-in{position:absolute;inset:0;width:100%;height:100%;opacity:0;background:transparent;border:0;outline:none;box-shadow:none;padding:0;margin:0;cursor:text;font-size:16px}
+  #term .term-in:focus,#term .term-in:focus-visible{outline:none;box-shadow:none}
   @keyframes blink{50%{opacity:0}}
 
   /* ---------- TAKE / REFUSE ---------- */
@@ -634,16 +640,18 @@
     </div>
     <div class="term reveal" id="term" aria-label="Interactive purge log — type help and press Enter">
       <div class="bar"><i><b></b><b></b><b></b></i><span>purge.exe · nist 800-88</span></div>
-      <div class="ln"><span class="dim">$</span> purge --target /dev/sda --method auto --cert</div>
-      <div class="ln"><span class="dim">[00:00]</span> device&nbsp;&nbsp; Samsung 870 EVO 500GB <span class="dim">· SSD</span></div>
-      <div class="ln"><span class="dim">[00:00]</span> serial&nbsp;&nbsp; S6PXNX0R••••••</div>
-      <div class="ln"><span class="dim">[00:01]</span> method&nbsp;&nbsp; <span class="ok">sanitize</span> — internal drive erase; host writes can't reach spare cells</div>
-      <div class="ln"><span class="dim">[02:47]</span> sanitize <span class="ok">done</span> · read-back verify OK · cert ZF-2026-0001.pdf <span class="ok">written</span></div>
-      <div class="ln"><span class="dim">[02:47]</span> status&nbsp;&nbsp; <span class="red">NOTHING LEFT TO RECOVER</span></div>
-      <div class="ln"><span class="dim">$</span> purge --target /dev/sdb --method auto --cert</div>
-      <div class="ln"><span class="dim">[00:00]</span> device&nbsp;&nbsp; Seagate Barracuda 2TB <span class="dim">· HDD</span></div>
-      <div class="ln"><span class="dim">[00:01]</span> method&nbsp;&nbsp; zero-fill pass 1/1 ████████████ 100% · verify <span class="ok">OK</span></div>
-      <div class="ln in" id="term-prompt"><span class="dim">$</span> <input class="term-in" id="term-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="type help" aria-label="Terminal input — type a command and press Enter"></div>
+      <div class="term-body" id="term-body">
+        <div class="ln"><span class="dim">$</span> purge --target /dev/sda --method auto --cert</div>
+        <div class="ln"><span class="dim">[00:00]</span> device&nbsp;&nbsp; Samsung 870 EVO 500GB <span class="dim">· SSD</span></div>
+        <div class="ln"><span class="dim">[00:00]</span> serial&nbsp;&nbsp; S6PXNX0R••••••</div>
+        <div class="ln"><span class="dim">[00:01]</span> method&nbsp;&nbsp; <span class="ok">sanitize</span> — internal drive erase; host writes can't reach spare cells</div>
+        <div class="ln"><span class="dim">[02:47]</span> sanitize <span class="ok">done</span> · read-back verify OK · cert ZF-2026-0001.pdf <span class="ok">written</span></div>
+        <div class="ln"><span class="dim">[02:47]</span> status&nbsp;&nbsp; <span class="red">NOTHING LEFT TO RECOVER</span></div>
+        <div class="ln"><span class="dim">$</span> purge --target /dev/sdb --method auto --cert</div>
+        <div class="ln"><span class="dim">[00:00]</span> device&nbsp;&nbsp; Seagate Barracuda 2TB <span class="dim">· HDD</span></div>
+        <div class="ln"><span class="dim">[00:01]</span> method&nbsp;&nbsp; zero-fill pass 1/1 ████████████ 100% · verify <span class="ok">OK</span></div>
+        <div class="ln in term-prompt" id="term-prompt"><span class="dim">$</span><span class="term-edit"><span id="term-before"></span><span class="cursor" aria-hidden="true"></span><span id="term-after"></span><span class="term-ph" id="term-ph">type help</span><input class="term-in" id="term-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" maxlength="120" aria-label="Terminal input — type a command and press Enter"></span></div>
+      </div>
     </div>
   </div>
 </div></section>
@@ -900,17 +908,26 @@ const CONFIG = {
   } }),{threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   const term=document.getElementById('term'); let played=false;
-  new IntersectionObserver(es=>{ if(es[0].isIntersecting && !played){ played=true; term.querySelectorAll('.ln').forEach((l,i)=>setTimeout(()=>l.classList.add('show'), 250+i*420+(i>3?700:0))); } },{threshold:.4}).observe(term);
+  new IntersectionObserver(es=>{ if(es[0].isIntersecting && !played){ played=true; const tb=document.getElementById('term-body'); term.querySelectorAll('.ln').forEach((l,i)=>setTimeout(()=>{l.classList.add('show');if(tb)tb.scrollTop=tb.scrollHeight}, 250+i*420+(i>3?700:0))); } },{threshold:.4}).observe(term);
   // purge.exe — interactive demo terminal (commands print; nothing controls anything real)
   (function(){
-    const term=document.getElementById('term'), inp=document.getElementById('term-in');
-    if(!term||!inp) return;
+    const term=document.getElementById('term'), body=document.getElementById('term-body'), prompt=document.getElementById('term-prompt'), inp=document.getElementById('term-in');
+    const tBefore=document.getElementById('term-before'), tAfter=document.getElementById('term-after'), tPh=document.getElementById('term-ph');
+    if(!term||!body||!prompt||!inp) return;
     const hist=[]; let hi=-1; let purgeTimers=[],purgeIv=null;
     const devices=[['Samsung 870 EVO 500GB','SSD'],['Seagate Barracuda 2TB','HDD'],['WD Blue 1TB','HDD'],['Samsung 970 EVO Plus 1TB','SSD'],['Toshiba X300 4TB','HDD'],['Crucial MX500 500GB','SSD'],['Hitachi Ultrastar 1TB','HDD']];
     const p2=n=>String(n).padStart(2,'0');
     const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
     const certNo=()=>'ZF-2026-'+(1000+((Math.random()*9000)|0))+'.pdf';
-    function add(html){const d=document.createElement('div');d.className='ln';d.innerHTML=html;term.appendChild(d);requestAnimationFrame(()=>d.classList.add('show'));return d}
+    const scrollBottom=()=>{body.scrollTop=body.scrollHeight};
+    function syncCursor(){
+      const v=inp.value;
+      const pos=typeof inp.selectionStart==='number'?inp.selectionStart:v.length;
+      if(tBefore)tBefore.textContent=v.slice(0,pos);
+      if(tAfter)tAfter.textContent=v.slice(pos);
+      if(tPh)tPh.style.display=v.length?'none':'';
+    }
+    function add(html){const d=document.createElement('div');d.className='ln';d.innerHTML=html;body.insertBefore(d,prompt);scrollBottom();requestAnimationFrame(()=>{d.classList.add('show');scrollBottom()});return d}
     function echo(c){add('<span class="dim">$</span> '+esc(c))}
     function barText(p){const n=Math.round(p/5);return '\u2588'.repeat(n)+'\u2591'.repeat(20-n)+' '+p+'%'}
     function runPurge(target){
@@ -964,7 +981,7 @@ const CONFIG = {
       echo(cmd);
       const parts=cmd.split(/\s+/), k=parts[0].toLowerCase();
       setTimeout(()=>{
-        if(k==='clear'){purgeTimers.forEach(clearTimeout);purgeIv&&clearInterval(purgeIv);purgeIv=null;term.querySelectorAll('.ln').forEach(l=>{if(l.id!=='term-prompt')l.remove()});return}
+        if(k==='clear'){purgeTimers.forEach(clearTimeout);purgeTimers=[];purgeIv&&clearInterval(purgeIv);purgeIv=null;body.querySelectorAll('.ln').forEach(l=>{if(l!==prompt)l.remove()});body.scrollTop=0;return}
         if(k==='purge'||k==='wipe'){runPurge(parts[1]);return}
         if(k==='book'){document.getElementById('book').scrollIntoView();add('booking form →');return}
         if(k==='rm'){add('nice try. The truck would fit, but the paperwork wouldn\'t.');return}
@@ -976,14 +993,20 @@ const CONFIG = {
         if(fn){fn().forEach(h=>add(h))} else
         add('<span class="red">purge.exe:</span> command not found: '+esc(parts[0])+' <span class="dim">— try help</span>');
       },90);
-      setTimeout(()=>{if(k==='book')return;const ls=term.querySelectorAll('.ln');if(!ls.length)return;const last=ls[ls.length-1],r=last.getBoundingClientRect();if(r.bottom>window.innerHeight||r.top<0)last.scrollIntoView({block:'nearest'})},200);
     }
+    inp.addEventListener('input',()=>{syncCursor();scrollBottom()});
+    inp.addEventListener('keyup',syncCursor);
+    inp.addEventListener('click',syncCursor);
+    inp.addEventListener('select',syncCursor);
+    inp.addEventListener('focus',syncCursor);
     inp.addEventListener('keydown',e=>{
-      if(e.key==='Enter'){const v=inp.value;inp.value='';run(v)}
-      else if(e.key==='ArrowUp'){e.preventDefault();if(hist.length){hi=Math.min(hi+1,hist.length-1);inp.value=hist[hi]}}
-      else if(e.key==='ArrowDown'){e.preventDefault();hi--;inp.value=hi<0?'':hist[hi]}
+      if(e.key==='Enter'){const v=inp.value;inp.value='';syncCursor();run(v)}
+      else if(e.key==='ArrowUp'){e.preventDefault();if(hist.length){hi=Math.min(hi+1,hist.length-1);inp.value=hist[hi];inp.setSelectionRange(inp.value.length,inp.value.length);syncCursor();scrollBottom()}}
+      else if(e.key==='ArrowDown'){e.preventDefault();hi--;inp.value=hi<0?'':hist[hi];inp.setSelectionRange(inp.value.length,inp.value.length);syncCursor();scrollBottom()}
+      else{requestAnimationFrame(syncCursor)}
     });
-    term.addEventListener('click',e=>{if(e.target.closest('a'))return;inp.focus()});
+    term.addEventListener('click',e=>{if(e.target.closest('a'))return;inp.focus({preventScroll:true});syncCursor()});
+    syncCursor();
   })();
   document.getElementById('yr').textContent=new Date().getFullYear();
   const sticky=document.getElementById('sticky');
