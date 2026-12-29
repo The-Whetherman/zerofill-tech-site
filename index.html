@@ -905,7 +905,7 @@ const CONFIG = {
   (function(){
     const term=document.getElementById('term'), inp=document.getElementById('term-in');
     if(!term||!inp) return;
-    const hist=[]; let hi=-1;
+    const hist=[]; let hi=-1; let purgeTimers=[],purgeIv=null;
     const devices=[['Samsung 870 EVO 500GB','SSD'],['Seagate Barracuda 2TB','HDD'],['WD Blue 1TB','HDD'],['Samsung 970 EVO Plus 1TB','SSD'],['Toshiba X300 4TB','HDD'],['Crucial MX500 500GB','SSD'],['Hitachi Ultrastar 1TB','HDD']];
     const p2=n=>String(n).padStart(2,'0');
     const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -914,29 +914,30 @@ const CONFIG = {
     function echo(c){add('<span class="dim">$</span> '+esc(c))}
     function barText(p){const n=Math.round(p/5);return '\u2588'.repeat(n)+'\u2591'.repeat(20-n)+' '+p+'%'}
     function runPurge(target){
+      purgeTimers.forEach(clearTimeout);purgeTimers=[];if(purgeIv){clearInterval(purgeIv);purgeIv=null}
       const dev=devices[(Math.random()*devices.length)|0];
       const serial=dev[0].replace(/[^A-Za-z ]/g,'').split(' ').map(w=>w[0]).join('').toUpperCase()+'-X'+((Math.random()*0xFFFFFF)|0).toString(16).toUpperCase().padStart(6,'0');
       const t0=Date.now();
       const st=()=>'<span class="dim">['+p2(Math.floor((Date.now()-t0)/60000))+':'+p2(Math.floor((Date.now()-t0)/1000)%60)+']</span>';
       echo('purge --target '+(target||'/dev/sda')+' --method auto --cert');
       let acc=0;
-      const later=(ms,fn)=>{acc+=ms;setTimeout(()=>add(fn()),acc)};
+      const later=(ms,fn)=>{acc+=ms;purgeTimers.push(setTimeout(()=>add(fn()),acc))};
       later(420, ()=>st()+' device&nbsp;&nbsp; '+dev[0]+' <span class="dim">· '+dev[1]+'</span>');
       later(400, ()=>st()+' serial&nbsp;&nbsp; '+serial);
       later(520, ()=>st()+' method&nbsp;&nbsp; <span class="ok">'+(dev[1]==='SSD'?'sanitize — internal drive erase; host writes can\'t reach spare cells':'zero-fill pass 1/1 — verified overwrite')+'</span>');
       acc+=650;
-      setTimeout(()=>{
+      purgeTimers.push(setTimeout(()=>{
         const bar=add(st()+' progress&nbsp; '+barText(0));
         let p=0;
-        const iv=setInterval(()=>{
+        purgeIv=setInterval(()=>{
           p+=3+((Math.random()*8)|0);
-          if(p>=100){p=100;clearInterval(iv);
+          if(p>=100){p=100;clearInterval(purgeIv);purgeIv=null;
             bar.innerHTML=st()+' progress&nbsp; '+barText(100)+' <span class="ok">done</span>';
-            setTimeout(()=>add(st()+' read-back verify <span class="ok">OK</span> · cert '+certNo()+' <span class="ok">written</span>'),480);
-            setTimeout(()=>add(st()+' status&nbsp;&nbsp; <span class="red">NOTHING LEFT TO RECOVER</span>'),950);
+            purgeTimers.push(setTimeout(()=>add(st()+' read-back verify <span class="ok">OK</span> · cert '+certNo()+' <span class="ok">written</span>'),480));
+            purgeTimers.push(setTimeout(()=>add(st()+' status&nbsp;&nbsp; <span class="red">NOTHING LEFT TO RECOVER</span>'),950));
           } else bar.innerHTML=st()+' progress&nbsp; '+barText(p);
         },75);
-      },acc);
+      },acc));
     }
     const CMDS={
       help:()=>['<span class="ok">purge.exe</span> — demo shell. Try:',
@@ -963,7 +964,7 @@ const CONFIG = {
       echo(cmd);
       const parts=cmd.split(/\s+/), k=parts[0].toLowerCase();
       setTimeout(()=>{
-        if(k==='clear'){term.querySelectorAll('.ln').forEach(l=>{if(l.id!=='term-prompt')l.remove()});return}
+        if(k==='clear'){purgeTimers.forEach(clearTimeout);purgeIv&&clearInterval(purgeIv);purgeIv=null;term.querySelectorAll('.ln').forEach(l=>{if(l.id!=='term-prompt')l.remove()});return}
         if(k==='purge'||k==='wipe'){runPurge(parts[1]);return}
         if(k==='book'){document.getElementById('book').scrollIntoView();add('booking form →');return}
         if(k==='rm'){add('nice try. The truck would fit, but the paperwork wouldn\'t.');return}
@@ -982,7 +983,7 @@ const CONFIG = {
       else if(e.key==='ArrowUp'){e.preventDefault();if(hist.length){hi=Math.min(hi+1,hist.length-1);inp.value=hist[hi]}}
       else if(e.key==='ArrowDown'){e.preventDefault();hi--;inp.value=hi<0?'':hist[hi]}
     });
-    term.addEventListener('click',e=>{const sel=window.getSelection&&window.getSelection();if(!sel||String(sel)==='')inp.focus()});
+    term.addEventListener('click',e=>{if(e.target.closest('a'))return;inp.focus()});
   })();
   document.getElementById('yr').textContent=new Date().getFullYear();
   const sticky=document.getElementById('sticky');
