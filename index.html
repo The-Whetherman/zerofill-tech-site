@@ -274,6 +274,10 @@
   .term .ln.show{opacity:1;transform:none}
   .term .ok{color:var(--accent-hi)} .term .dim{color:#8a8a86} .term .red{color:#ff5a5f}
   .term .cursor{display:inline-block;width:8px;height:14px;background:var(--term-ink);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+  .term .ln.in{opacity:1;transform:none}
+  .term-in{background:transparent;border:0;outline:0;color:var(--term-ink);font-family:var(--mono);font-size:13px;caret-color:var(--accent-hi);width:calc(100% - 22px);padding:0}
+  .term-in::placeholder{color:#6f6f6b}
+  .term{cursor:text}
   @keyframes blink{50%{opacity:0}}
 
   /* ---------- TAKE / REFUSE ---------- */
@@ -628,7 +632,7 @@
         <li><span class="k">03</span><span><b>Paperwork you can file.</b> Certificate with device and drive serials, dated and signed. <a data-umami-event="sample-cert" href="assets/sample-certificate-of-destruction.pdf" target="_blank" rel="noopener" style="text-decoration:underline">See a sample</a>.</span></li>
       </ul>
     </div>
-    <div class="term reveal" id="term" aria-label="Example purge log">
+    <div class="term reveal" id="term" aria-label="Interactive purge log — type help and press Enter">
       <div class="bar"><i><b></b><b></b><b></b></i><span>purge.exe · nist 800-88</span></div>
       <div class="ln"><span class="dim">$</span> purge --target /dev/sda --method auto --cert</div>
       <div class="ln"><span class="dim">[00:00]</span> device&nbsp;&nbsp; Samsung 870 EVO 500GB <span class="dim">· SSD</span></div>
@@ -639,7 +643,7 @@
       <div class="ln"><span class="dim">$</span> purge --target /dev/sdb --method auto --cert</div>
       <div class="ln"><span class="dim">[00:00]</span> device&nbsp;&nbsp; Seagate Barracuda 2TB <span class="dim">· HDD</span></div>
       <div class="ln"><span class="dim">[00:01]</span> method&nbsp;&nbsp; zero-fill pass 1/1 ████████████ 100% · verify <span class="ok">OK</span></div>
-      <div class="ln"><span class="dim">$</span> <span class="cursor"></span></div>
+      <div class="ln in" id="term-prompt"><span class="dim">$</span> <input class="term-in" id="term-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="type help" aria-label="Terminal input — type a command and press Enter"></div>
     </div>
   </div>
 </div></section>
@@ -897,6 +901,89 @@ const CONFIG = {
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   const term=document.getElementById('term'); let played=false;
   new IntersectionObserver(es=>{ if(es[0].isIntersecting && !played){ played=true; term.querySelectorAll('.ln').forEach((l,i)=>setTimeout(()=>l.classList.add('show'), 250+i*420+(i>3?700:0))); } },{threshold:.4}).observe(term);
+  // purge.exe — interactive demo terminal (commands print; nothing controls anything real)
+  (function(){
+    const term=document.getElementById('term'), inp=document.getElementById('term-in');
+    if(!term||!inp) return;
+    const hist=[]; let hi=-1;
+    const devices=[['Samsung 870 EVO 500GB','SSD'],['Seagate Barracuda 2TB','HDD'],['WD Blue 1TB','HDD'],['Samsung 970 EVO Plus 1TB','SSD'],['Toshiba X300 4TB','HDD'],['Crucial MX500 500GB','SSD'],['Hitachi Ultrastar 1TB','HDD']];
+    const p2=n=>String(n).padStart(2,'0');
+    const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const certNo=()=>'ZF-2026-'+(1000+((Math.random()*9000)|0))+'.pdf';
+    function add(html){const d=document.createElement('div');d.className='ln';d.innerHTML=html;term.appendChild(d);requestAnimationFrame(()=>d.classList.add('show'));return d}
+    function echo(c){add('<span class="dim">$</span> '+esc(c))}
+    function barText(p){const n=Math.round(p/5);return '\u2588'.repeat(n)+'\u2591'.repeat(20-n)+' '+p+'%'}
+    function runPurge(target){
+      const dev=devices[(Math.random()*devices.length)|0];
+      const serial=dev[0].replace(/[^A-Za-z ]/g,'').split(' ').map(w=>w[0]).join('').toUpperCase()+'-X'+((Math.random()*0xFFFFFF)|0).toString(16).toUpperCase().padStart(6,'0');
+      const t0=Date.now();
+      const st=()=>'<span class="dim">['+p2(Math.floor((Date.now()-t0)/60000))+':'+p2(Math.floor((Date.now()-t0)/1000)%60)+']</span>';
+      echo('purge --target '+(target||'/dev/sda')+' --method auto --cert');
+      let acc=0;
+      const later=(ms,fn)=>{acc+=ms;setTimeout(()=>add(fn()),acc)};
+      later(420, ()=>st()+' device&nbsp;&nbsp; '+dev[0]+' <span class="dim">· '+dev[1]+'</span>');
+      later(400, ()=>st()+' serial&nbsp;&nbsp; '+serial);
+      later(520, ()=>st()+' method&nbsp;&nbsp; <span class="ok">'+(dev[1]==='SSD'?'sanitize — internal drive erase; host writes can\'t reach spare cells':'zero-fill pass 1/1 — verified overwrite')+'</span>');
+      acc+=650;
+      setTimeout(()=>{
+        const bar=add(st()+' progress&nbsp; '+barText(0));
+        let p=0;
+        const iv=setInterval(()=>{
+          p+=3+((Math.random()*8)|0);
+          if(p>=100){p=100;clearInterval(iv);
+            bar.innerHTML=st()+' progress&nbsp; '+barText(100)+' <span class="ok">done</span>';
+            setTimeout(()=>add(st()+' read-back verify <span class="ok">OK</span> · cert '+certNo()+' <span class="ok">written</span>'),480);
+            setTimeout(()=>add(st()+' status&nbsp;&nbsp; <span class="red">NOTHING LEFT TO RECOVER</span>'),950);
+          } else bar.innerHTML=st()+' progress&nbsp; '+barText(p);
+        },75);
+      },acc);
+    }
+    const CMDS={
+      help:()=>['<span class="ok">purge.exe</span> — demo shell. Try:',
+        '<b>purge</b> [target] — run a wipe + certificate demo',
+        '<b>ls</b> — what\'s on the truck',
+        '<b>whoami</b> — ...who are you, really',
+        '<b>df</b> — disk space, honestly',
+        '<b>certify</b> — write a certificate of destruction',
+        '<b>trash</b> — where it all goes',
+        '<b>sudo</b> [cmd] — escalate (probably)',
+        '<b>clear</b> — clean the screen',
+        '<span class="dim">demo mode — nothing here controls anything real. (yet.)</span>'],
+      ls:()=>['dead-tech/&nbsp; old-hdds/&nbsp; certificates/&nbsp; <span class="dim">landfill-bound/ — empty. That\'s the point.</span>'],
+      whoami:()=>['visitor — with old tech, probably. <a href="#book" style="color:var(--accent-hi);text-decoration:underline">Book a pickup</a>.'],
+      df:()=>['/dev/truck&nbsp; <span class="red">100% used</span> — it\'s always full. Free pickup: <span class="ok">$0</span>.'],
+      certify:()=>['writing '+certNo()+' ... <span class="ok">done</span> — drive serials included, dated, signed, filed.'],
+      trash:()=>['everything comes here eventually — unless the data goes first. Then it\'s a wipe, and the hardware gets a second life.'],
+      hello:()=>['hey. Type <span class="ok">help</span>.'],
+      hi:()=>['hey. Type <span class="ok">help</span>.']
+    };
+    function run(raw){
+      const cmd=raw.trim(); if(!cmd) return;
+      hist.unshift(cmd); hi=-1;
+      echo(cmd);
+      const parts=cmd.split(/\s+/), k=parts[0].toLowerCase();
+      setTimeout(()=>{
+        if(k==='clear'){term.querySelectorAll('.ln').forEach(l=>{if(l.id!=='term-prompt')l.remove()});return}
+        if(k==='purge'||k==='wipe'){runPurge(parts[1]);return}
+        if(k==='book'){document.getElementById('book').scrollIntoView();add('booking form →');return}
+        if(k==='rm'){add('nice try. The truck would fit, but the paperwork wouldn\'t.');return}
+        if(k==='sudo'){
+          if(parts[1]==='purge'){add('<span class="dim">you\'re already root here — running anyway.</span>');runPurge(parts[2]);return}
+          add('visitor is not in the sudoers file. <span class="dim">this incident will be reported.</span>');return;
+        }
+        const fn=CMDS[k];
+        if(fn){fn().forEach(h=>add(h))} else
+        add('<span class="red">purge.exe:</span> command not found: '+esc(parts[0])+' <span class="dim">— try help</span>');
+      },90);
+      setTimeout(()=>{if(k==='book')return;const ls=term.querySelectorAll('.ln');if(!ls.length)return;const last=ls[ls.length-1],r=last.getBoundingClientRect();if(r.bottom>window.innerHeight||r.top<0)last.scrollIntoView({block:'nearest'})},200);
+    }
+    inp.addEventListener('keydown',e=>{
+      if(e.key==='Enter'){const v=inp.value;inp.value='';run(v)}
+      else if(e.key==='ArrowUp'){e.preventDefault();if(hist.length){hi=Math.min(hi+1,hist.length-1);inp.value=hist[hi]}}
+      else if(e.key==='ArrowDown'){e.preventDefault();hi--;inp.value=hi<0?'':hist[hi]}
+    });
+    term.addEventListener('click',e=>{const sel=window.getSelection&&window.getSelection();if(!sel||String(sel)==='')inp.focus()});
+  })();
   document.getElementById('yr').textContent=new Date().getFullYear();
   const sticky=document.getElementById('sticky');
   new IntersectionObserver(es=>sticky.classList.toggle('hide',es[0].isIntersecting),{threshold:.05}).observe(document.getElementById('wiz'));
